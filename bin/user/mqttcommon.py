@@ -718,11 +718,17 @@ def _v2_reason_code_name(event, rc):
     """ Return the MQTT v5 reason code name, or None when it cannot be mapped. """
     if _mqtt_reasoncodes is None:
         return None
+    # paho 2.x calls it ReasonCode; 1.6.1 only has ReasonCodes.
+    reason_code = getattr(_mqtt_reasoncodes, 'ReasonCode', None)
+    if reason_code is None:
+        reason_code = getattr(_mqtt_reasoncodes, 'ReasonCodes', None)
+    if reason_code is None:
+        return None
     packet_type = (_mqtt_packettypes.PacketTypes.CONNACK
                    if event == 'on_connect' else _mqtt_packettypes.PacketTypes.DISCONNECT)
     try:
-        return _mqtt_reasoncodes.ReasonCode(packet_type, identifier=int(rc)).getName()
-    except (KeyError, ValueError):
+        return reason_code(packet_type, identifier=int(rc)).getName()
+    except (KeyError, ValueError, AssertionError):
         return None
 
 
