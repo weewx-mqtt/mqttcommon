@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4]
+
+- Add `reason_code_string` to describe MQTT v5 connect and disconnect reason codes; `MQTTCOMMON_API` moves from `(1, 3)` to `(1, 4)`.
+
 ## [1.3]
 
 - Add shared `log_direct` and `wait_for_inflight` helpers; `MQTTCOMMON_API` moves from `(1, 2)` to `(1, 3)`.
