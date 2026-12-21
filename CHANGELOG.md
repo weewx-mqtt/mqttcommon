@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5]
+
+- Add opt-in username-only credential validation and support; `MQTTCOMMON_API` moves from `(1, 4)` to `(1, 5)`.
+
 ## [1.4]
 
 - Add `reason_code_string` to describe MQTT v5 connect and disconnect reason codes; `MQTTCOMMON_API` moves from `(1, 3)` to `(1, 4)`.

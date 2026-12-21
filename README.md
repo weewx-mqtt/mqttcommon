@@ -28,8 +28,8 @@ fails the build.
 
 Consumers verify `MQTTCOMMON_API` at import time and fail loudly when their copy is older than they
 require. It is the station-level guard: extensions are installed independently, so an older
-extension can overwrite a newer module. It is currently `(1, 1)`; the bump from `(1, 0)` added
-`connect_async`, which the publish extension uses for its initial connection.
+extension can overwrite a newer module. It is currently `(1, 5)`; the bump from `(1, 4)` adds
+`validate_username_only` and the opt-in `username_only` argument to `apply_credentials`.
 
 ## Development
 
