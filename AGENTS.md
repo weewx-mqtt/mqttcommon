@@ -118,8 +118,8 @@ now use) — not for wording or internal fixes. One bump is four edits in the sa
 2. the assert in `bin/user/tests/unit/test_mqttcommon.py`;
 3. the import-time check in `mqttpublish.py`, `mqttsubscribe.py`, `mqttreplicate.py`.
 
-It was `(1, 4)` before adding `validate_username_only` and the opt-in `username_only` argument to
-`apply_credentials`; consumers now require `(1, 5)` for username-only authentication.
+It was `(1, 4)` before `apply_credentials` supported a username without a password. Consumers now
+require `(1, 5)` for that behavior because older copies would not send the username.
 
 ## CI
 
