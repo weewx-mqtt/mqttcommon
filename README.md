@@ -28,9 +28,8 @@ fails the build.
 
 Consumers verify `MQTTCOMMON_API` at import time and fail loudly when their copy is older than they
 require. It is the station-level guard: extensions are installed independently, so an older
-extension can overwrite a newer module. It is currently `(1, 5)`; the bump from `(1, 4)` adds
-support in `apply_credentials` for sending a username without a password. Consumers that use
-this behavior require `(1, 5)` because older copies do not send the username in that case.
+extension can overwrite a newer module. It is currently `(1, 6)`; the bump from `(1, 5)` adds
+`invalid_credentials` for configurators that report a password without a username.
 
 ## Development
 

@@ -118,8 +118,8 @@ now use) — not for wording or internal fixes. One bump is four edits in the sa
 2. the assert in `bin/user/tests/unit/test_mqttcommon.py`;
 3. the import-time check in `mqttpublish.py`, `mqttsubscribe.py`, `mqttreplicate.py`.
 
-It was `(1, 4)` before `apply_credentials` supported a username without a password. Consumers now
-require `(1, 5)` for that behavior because older copies would not send the username.
+It was `(1, 5)` before `invalid_credentials` was added for configurators that report a password
+without a username. Consumers that use this helper require `(1, 6)`.
 
 ## CI
 
