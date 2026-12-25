@@ -103,12 +103,12 @@ flake8 ./bin/user/mqttcommon.py ./bin/user/tests
 
 There is no `VERSION` here; consumers bump their own, in two files each.
 
-`MQTTCOMMON_API = (1, 5)` in `mqttcommon.py` is the station-level guard: extensions are installed
+`MQTTCOMMON_API = (1, 7)` in `mqttcommon.py` is the station-level guard: extensions are installed
 independently, so an older one can overwrite a newer module. Each consumer checks it at import
 time and raises when its copy is too old:
 
 ```python
-if getattr(mqttcommon, 'MQTTCOMMON_API', (0, 0)) < (1, 5):
+if getattr(mqttcommon, 'MQTTCOMMON_API', (0, 0)) < (1, 7):
 ```
 
 Bump it only when a change requires consumers to have a newer copy (a new call or behaviour they
@@ -118,8 +118,9 @@ now use) — not for wording or internal fixes. One bump is four edits in the sa
 2. the assert in `bin/user/tests/unit/test_mqttcommon.py`;
 3. the import-time check in `mqttpublish.py`, `mqttsubscribe.py`, `mqttreplicate.py`.
 
-It was `(1, 5)` before `invalid_credentials` was added for configurators that report a password
-without a username. Consumers that use this helper require `(1, 6)`.
+It was `(1, 6)` before `validate_credentials` replaced `invalid_credentials` so configurators
+report a password without a username with the shared wording. Consumers that use this helper
+require `(1, 7)`.
 
 ## CI
 

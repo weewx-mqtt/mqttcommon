@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.7]
+
+- Add `validate_credentials` for configurators to report a password without a username with the
+  shared wording; replaces `invalid_credentials`. `MQTTCOMMON_API` moves from `(1, 6)` to `(1, 7)`.
+
 ## [1.6]
 
 - Add `invalid_credentials` for reporting a password without a username; `MQTTCOMMON_API` moves
